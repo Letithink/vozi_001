@@ -1,0 +1,5 @@
+plugins { id 'java' } 
+ 
+repositories { google(); mavenCentral() } 
+ 
+dependencies { implementation 'com.google.firebase:firebase-auth-ktx:latest.release' } 

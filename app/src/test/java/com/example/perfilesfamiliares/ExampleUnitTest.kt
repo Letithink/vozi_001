@@ -1,4 +1,4 @@
-package com.example.vozi
+package com.example.perfilesfamiliares
 
 import org.junit.Test
 

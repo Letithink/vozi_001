@@ -7,6 +7,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.perfilesfamiliares.databinding.ActivityMainBinding
+import com.google.firebase.Firebase
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
@@ -32,7 +33,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupRecyclerView() {
-        profileAdapter = ProfileAdapter(mutableListOf())
+        profileAdapter = ProfileAdapter()
         binding.recyclerViewProfiles.apply {
             adapter = profileAdapter
             layoutManager = LinearLayoutManager(this@MainActivity)

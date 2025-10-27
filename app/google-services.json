@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1030467038913",
+    "project_id": "dislalia-740f2",
+    "storage_bucket": "dislalia-740f2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1030467038913:android:921a542a9ed4a644c92e40",
+        "android_client_info": {
+          "package_name": "com.example.perfilesfamiliares"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNiA-CyDz96hPyaWcJFD2EIocZE8dpgPI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

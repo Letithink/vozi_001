@@ -16,6 +16,9 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.ktx.Firebase
+import com.example.perfilesfamiliares.R
+import com.google.firebase.Firebase
+
 
 class LoginActivity : AppCompatActivity() {
 
@@ -23,7 +26,9 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var auth: FirebaseAuth
     private lateinit var googleSignInClient: GoogleSignInClient
 
-    private val googleSignInLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+    private val googleSignInLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
         val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
         try {
             val account = task.getResult(ApiException::class.java)!!
@@ -32,6 +37,7 @@ class LoginActivity : AppCompatActivity() {
         } catch (e: ApiException) {
             Log.w("LoginActivity", "Google sign in failed", e)
             binding.progressBar.visibility = View.GONE
+            Toast.makeText(this, "Error al iniciar sesión: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -44,7 +50,7 @@ class LoginActivity : AppCompatActivity() {
 
         // Configuración de Google Sign In
         val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-            .requestIdToken(getString(R.string.default_web_client_id)) // Lo obtienes de tu google-services.json
+            .requestIdToken(getString(R.string.default_web_client_id))
             .requestEmail()
             .build()
 
@@ -55,7 +61,11 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.btnFacebook.setOnClickListener {
-            Toast.makeText(this, "La autenticación con Facebook no está implementada.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "La autenticación con Facebook no está implementada.",
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
@@ -91,6 +101,7 @@ class LoginActivity : AppCompatActivity() {
     private fun updateUI() {
         val intent = Intent(this, MainActivity::class.java)
         startActivity(intent)
-        finish() // Finaliza esta actividad para que el usuario no pueda volver con el botón "atrás"
+        finish()
     }
 }
+
